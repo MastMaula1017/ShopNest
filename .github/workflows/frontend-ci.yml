@@ -1,0 +1,44 @@
+name: ShopNest Frontend CI
+
+# When should this workflow execute?
+on:
+  push:
+
+  pull_request:
+    branches:
+      - main
+
+# Define jobs
+jobs:
+
+  frontend-build:
+
+    # Machine on which the job will execute
+    runs-on: ubuntu-latest
+
+    # Commands to execute
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+
+      # Step 1: Download repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Step 3: Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Step 4: Build React Application
+      - name: Build Frontend
+        run: npm run build
